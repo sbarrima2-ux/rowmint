@@ -1,0 +1,4 @@
+name,joined,status
+Mina,7 March 2024,active
+Sam,2024/02/29;pendng
+Kai,03/04/2024,paused
