@@ -48,7 +48,7 @@ export async function run(text,api){
       }
       if(!valid){ok=false;break}
     }
-    if(!ok){reject('model failed validation twice');continue}
+    if(!ok){reject('model failed validation twice · verify '+iso+' and '+target+' manually');continue}
     good.push('"'+name.replaceAll('"','""')+'",'+iso+','+target)
     if(date!==iso||status!==target||raw.length!==3) log.push('Record '+(i+2)+' → '+iso+' · '+target)
   }

@@ -1,4 +1,4 @@
-import {run} from './ai.mjs?v=3'
+import {run} from './ai.mjs?v=33'
 import {runtime} from './runtime.mjs?v=32'
 import './engine.js?v=3'
 const api=runtime(progress=>postMessage({progress}))
