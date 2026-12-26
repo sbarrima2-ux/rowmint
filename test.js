@@ -1,0 +1,7 @@
+const assert = require('node:assert/strict')
+const analyze = require('./engine.js')
+assert.equal(analyze('A,B\n"x,y",z\n"x,y",z').output,'a,b\n"x,y",z')
+assert.throws(()=>analyze('a,b\nx'))
+assert.throws(()=>analyze('a\n2025/02/29'))
+assert.equal(analyze('a\n"a\nb"').output,'a\n"a\nb"')
+console.log('RowMint tests passed')
