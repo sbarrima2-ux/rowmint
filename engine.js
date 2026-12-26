@@ -1,12 +1,5 @@
-function analyze(input, protect=true) {
-  let skipped=0, guarded=0, dates=0
-  const guard = value=>{
-    if(protect && /^[=+@-]/.test(value) && !/^[+-]?[0-9]+(?:\.[0-9]+)?$/.test(value)){
-      guarded++
-      return "'"+value
-    }
-    return value
-  }
+function parseRows(input){
+  let skipped=0
   const rows = []
   let row = [], field = '', quoted = false, closed = false
   for (let i=0; i<input.length; i++) {
@@ -32,6 +25,18 @@ function analyze(input, protect=true) {
   if (quoted) throw Error('Close the last quoted field.')
   if (field.trim() || row.length || closed) rows.push([...row,field.trim()])
   if(!rows.length) throw Error('Add a header row.')
+  return {rows,skipped}
+}
+function analyze(input, protect=true) {
+  let guarded=0, dates=0
+  const guard = value=>{
+    if(protect && /^[=+@-]/.test(value) && !/^[+-]?[0-9]+(?:\.[0-9]+)?$/.test(value)){
+      guarded++
+      return "'"+value
+    }
+    return value
+  }
+  const {rows,skipped}=parseRows(input)
   const header = rows.shift().map(s=>guard(s.toLowerCase().replace(/\s+/g,'_')))
   if(header.includes('') || new Set(header).size!==header.length) throw Error('Give every column a unique name.')
   const unique = new Map()
@@ -56,3 +61,6 @@ function analyze(input, protect=true) {
 }
 
 if (typeof module !== 'undefined') module.exports = analyze
+
+if(typeof module !== "undefined") module.exports.parseRows=parseRows
+if (typeof WorkerGlobalScope!=='undefined') globalThis.parseRows=parseRows

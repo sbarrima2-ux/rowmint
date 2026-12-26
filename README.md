@@ -2,11 +2,21 @@
 
 # RowMint
 
-Standardize headers, trim fields and remove duplicate records while preserving quoted commas.
+Normalize dates, split merged fields and correct status typos. Review uncertain rows before exporting.
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/rowmint/)** · [Sponsor this project](https://github.com/sbarrima2-ux/rowmint/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20RowMint.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/rowmint/issues/new)
 
-## Try it
+## Repair with validation
+
+The AI workflow accepts up to 20 records with the name, joined and status fields. It accepts active, pending or paused. Qwen proposes corrections for named months and misspelled statuses. A calendar check and edit distance constraint verify the output, with one retry before quarantining a row. Ambiguous dates stay out of the exported file. A semicolon can separate a merged date and status. The general CSV cleaner is available in Quick mode.
+
+For a trusted Excel workbook, install `openpyxl` in a virtual environment, then run `python excel.py data.xlsx > input.csv`. Choose that CSV in the AI panel. The converter reads the active sheet and rejects formulas.
+
+**Qwen2.5 · first download ≈ 520 MB**. Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.
+
+Select **Repair with Qwen** to run the example. Try another loads a second case.
+
+## Quick mode
 
 Comma-separated rows. Edit the built-in example, then select **Clean rows**.
 
@@ -27,7 +37,7 @@ Skips blank lines and checks YYYY/MM/DD and YYYY-MM-DD dates. Prefixing adds an 
 
 ## Develop
 
-Open `index.html` directly or serve the directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` with Node 22 or newer. No package installation or API key needed.
+Serve this directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` and `node ai.test.mjs` with Node 22 or newer. No package installation or API key needed.
 
 ## Support
 
@@ -36,3 +46,7 @@ Open `index.html` directly or serve the directory with `python3 -m http.server 8
 ## More tools
 
 [PromptVeil](https://sbarrima2-ux.github.io/promptveil/) · [Gatecheck](https://sbarrima2-ux.github.io/gatecheck/) · [SourceNest](https://sbarrima2-ux.github.io/sourcenest/) · [Pairloom](https://sbarrima2-ux.github.io/pairloom/)
+
+### Model sources
+
+[Qwen2.5 0.5B Instruct](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via [Transformers.js](https://huggingface.co/docs/transformers.js). Revisions are pinned in runtime.mjs. Model outputs can be wrong. Test with non-sensitive examples first.
