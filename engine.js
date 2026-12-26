@@ -34,7 +34,7 @@ function analyze(input) {
     })))
   }
   const encode=s=>/[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s
-  return {status:unique.size+' rows kept',details:[header.length+' columns',rows.length-unique.size+' duplicates removed'],
+  return {status:unique.size+(unique.size===1?' row kept':' rows kept'),details:[header.length+(header.length===1?' column':' columns'),rows.length-unique.size+(rows.length-unique.size===1?' duplicate removed':' duplicates removed')],
     output:[header,...Array.from(unique,s=>JSON.parse(s))].map(r=>r.map(encode).join(',')).join('\n')}
 }
 
