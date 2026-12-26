@@ -6,6 +6,10 @@ Normalize dates, split merged fields and correct status typos. Review uncertain 
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/rowmint/)** · [Sponsor this project](https://github.com/sbarrima2-ux/rowmint/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20RowMint.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/rowmint/issues/new)
 
+**[▶ Watch RowMint in 60 seconds](https://sbarrima2-ux.github.io/rowmint/media/overview.mp4)** · [Download MP4](https://github.com/sbarrima2-ux/rowmint/raw/refs/heads/main/media/overview.mp4)
+
+[![Play the narrated one-minute RowMint walkthrough](media/overview.jpg)](https://sbarrima2-ux.github.io/rowmint/media/overview.mp4)
+
 ## Repair with validation
 
 The AI workflow accepts up to 20 records with the name, joined and status fields. It accepts active, pending or paused. Qwen proposes corrections for named months and misspelled statuses. A calendar check and edit distance constraint verify the output, with one retry before quarantining a row. Ambiguous dates stay out of the exported file. A semicolon can separate a merged date and status. The general CSV cleaner is available in Quick mode.
