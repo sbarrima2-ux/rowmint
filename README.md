@@ -21,7 +21,7 @@ Copy or download the result. Share copies the demo URL without your input. Proce
 
 ## How it works
 
-Only YYYY/MM/DD dates are converted. Formula-like cells remain intact. Import untrusted data as text.
+Skips blank lines and checks YYYY/MM/DD and YYYY-MM-DD dates. Prefixing adds an apostrophe to formula-like values, including some phone numbers. Import untrusted cells as text.
 
 
 
